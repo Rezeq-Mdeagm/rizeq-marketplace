@@ -2,7 +2,7 @@
 
 A plugin marketplace for [Claude Code](https://code.claude.com/docs/en/overview) with the skills and agents I need in my own projects: web apps in Hebrew and Arabic, WhatsApp bots, browser games, testing, and getting a repository ready for visitors.
 
-It has 4 plugins with 9 skills, 7 agents, 1 hook and 5 scripts. The scripts have no dependencies, except for the frame probe, which uses your project's Playwright.
+It has 5 plugins with 15 skills, 7 agents, 1 hook and 7 scripts. The scripts have no dependencies, except for the frame probe, which uses your project's Playwright.
 
 ![The commit guard stops a commit that contains an environment file and an AWS key, and the migration checker finds a table without row level security](docs/images/checks.png)
 
@@ -55,6 +55,17 @@ Replace `web-app-builder` with any plugin below. The scripts need Node.js 20 or 
 |---|---|
 | `showcase-readme` | READMEs that say what is true. Comes with a [repository checker](plugins/repo-showcase/skills/showcase-readme/scripts/check-repo.mjs) |
 | `recruiter-review` agent | Reads a repository like a recruiter, then like the engineer who interviews you |
+
+### idea-lab
+
+| | |
+|---|---|
+| `weak-signal` | The server saves, the answer gets lost, and the person taps again. Comes with a [proxy](plugins/idea-lab/skills/weak-signal/scripts/weak-signal.mjs) that makes it happen on purpose |
+| `code-detective` | Finds out why a strange line exists before anyone deletes it. Comes with a [history reader](plugins/idea-lab/skills/code-detective/scripts/hotspots.mjs) |
+| `never-again` | Turns a fixed bug into a test, a guard and one short rule |
+| `people-panel` | Four invented people, four phones, four languages: where does each one give up? |
+| `interview-me` | A practice interview about your own code, one question at a time |
+| `game-jam` | One word in, one tiny finished game out |
 
 ## How it is built
 

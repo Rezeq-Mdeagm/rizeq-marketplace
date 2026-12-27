@@ -2,11 +2,14 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
+import http from "node:http";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { badFile, parseCommand, secretsIn, secretsInDiff } from "../plugins/code-quality/scripts/commit-guard.mjs";
 import { summarize } from "../plugins/browser-game-dev/skills/game-performance/scripts/frame-probe.mjs";
+import { analyze } from "../plugins/idea-lab/skills/code-detective/scripts/hotspots.mjs";
+import { createProxy, isLocal, picker } from "../plugins/idea-lab/skills/weak-signal/scripts/weak-signal.mjs";
 import { checkFiles, checkReadme, links } from "../plugins/repo-showcase/skills/showcase-readme/scripts/check-repo.mjs";
 import { isolate, latinDigits, parseAmount, searchKey, whatsappNumber } from "../plugins/web-app-builder/skills/multilingual-ui/scripts/text.mjs";
 import { checkMigrations, statements } from "../plugins/web-app-builder/skills/supabase-safety/scripts/check-migrations.mjs";
@@ -138,4 +141,46 @@ test("frames: summary of frame times", () => {
   const s = summarize([...Array(99).fill(16), 100]);
   assert.equal(s.medianMs, 16); assert.equal(s.p99Ms, 16); assert.equal(s.worstMs, 100); assert.equal(s.stutters, 1);
   assert.equal(summarize([]), null);
+});
+
+const listen = (server) => new Promise((done) => server.listen(0, "127.0.0.1", () => done(`http://127.0.0.1:${server.address().port}`)));
+async function behindProxy(options, use) {
+  const saved = [];
+  const app = http.createServer((req, res) => {
+    let body = ""; req.on("data", (c) => (body += c));
+    req.on("end", () => { if (req.method === "POST") saved.push(body); if (req.url === "/old") return res.writeHead(302, { location: `http://${req.headers.host}/new` }).end(); res.end("ok"); });
+  });
+  const origin = await listen(app), proxy = createProxy(origin, options);
+  const post = (body) => fetch(url + "/pay", { method: "POST", body }).then((r) => r.status, () => "lost");
+  const url = await listen(proxy);
+  try { await use({ url, post, saved }); } finally { for (const s of [proxy, app]) { s.closeAllConnections(); s.close(); } }
+}
+test("weak signal: the server saves although the answer is lost, so a second tap saves twice", () =>
+  behindProxy({}, async ({ url, post, saved }) => {
+    assert.equal(await (await fetch(url)).text(), "ok"); // reading is not disturbed
+    assert.equal(await post("100"), "lost"); assert.deepEqual(saved, ["100"]);
+    assert.equal(await post("100"), 200); assert.deepEqual(saved, ["100", "100"]);
+  }));
+test("weak signal: a dropped request never arrives, and only matching requests count", () =>
+  behindProxy({ lose: "none", drop: "1", match: "^POST /pay" }, async ({ url, post, saved }) => {
+    assert.equal((await fetch(url + "/other", { method: "POST", body: "x" })).status, 200);
+    assert.equal(await post("100"), "lost"); assert.deepEqual(saved, ["x"]);
+    assert.equal(await post("100"), 200); assert.deepEqual(saved, ["x", "100"]);
+  }));
+test("weak signal: waits, keeps redirects inside the proxy, and knows local addresses", async () => {
+  await behindProxy({ delay: 120 }, async ({ url }) => {
+    const start = Date.now(), r = await fetch(url + "/old", { redirect: "manual" });
+    assert.ok(Date.now() - start >= 110); assert.equal(r.headers.get("location"), "/new");
+  });
+  assert.ok(picker("1,3")(3) && !picker("1,3")(2)); assert.throws(() => picker("two"));
+  for (const h of ["localhost", "127.0.0.1", "[::1]", "app.localhost"]) assert.ok(isLocal(h), h);
+  for (const h of ["example.com", "localhost.evil.com", "127.example.com"]) assert.ok(!isLocal(h), h);
+});
+
+test("detective: counts changes, fixes and files that move together", () => {
+  const c = (subject, ...files) => ({ subject, files });
+  const r = analyze([c("Add pay", "pay.js", "tax.js"), c("Fix rounding", "pay.js", "tax.js"), c("fixed again", "pay.js", "tax.js", "package-lock.json"), c("Prefix names", "pay.js"), c("Remove", "gone.js")], new Set(["pay.js", "tax.js", "package-lock.json"]));
+  assert.deepEqual(r.changing[0], { file: "pay.js", changes: 4, fixes: 2 });
+  assert.deepEqual(r.changing.map((f) => f.file), ["pay.js", "tax.js"]);
+  assert.deepEqual(r.together, [{ a: "pay.js", b: "tax.js", times: 3, share: 1 }]);
 });

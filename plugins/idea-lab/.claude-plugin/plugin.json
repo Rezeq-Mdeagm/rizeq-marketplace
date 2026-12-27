@@ -1,0 +1,21 @@
+{
+  "name": "idea-lab",
+  "displayName": "Idea lab",
+  "version": "1.0.0",
+  "description": "Unusual helpers: lose a server's answer on purpose, investigate strange code, send invented people through your app, practice an interview about your own repository, and turn a word into a game",
+  "author": {
+    "name": "Rizeq Abu Madeghem",
+    "url": "https://github.com/Rezeq-Mdeagm"
+  },
+  "homepage": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace/tree/main/plugins/idea-lab",
+  "repository": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "creative",
+    "testing",
+    "git-history",
+    "interview",
+    "game-jam",
+    "network"
+  ]
+}

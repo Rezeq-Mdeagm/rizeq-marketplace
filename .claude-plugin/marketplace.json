@@ -63,6 +63,21 @@
         "github",
         "documentation"
       ]
+    },
+    {
+      "name": "idea-lab",
+      "displayName": "Idea lab",
+      "source": "./plugins/idea-lab",
+      "description": "Unusual helpers: lose a server's answer on purpose, investigate strange code, send invented people through your app, practice an interview about your own repository, and turn a word into a game",
+      "category": "productivity",
+      "tags": [
+        "creative",
+        "testing",
+        "git-history",
+        "interview",
+        "game-jam",
+        "network"
+      ]
     }
   ]
 }

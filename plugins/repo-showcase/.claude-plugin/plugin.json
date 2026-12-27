@@ -1,0 +1,19 @@
+{
+  "name": "repo-showcase",
+  "displayName": "Repo showcase",
+  "version": "1.0.0",
+  "description": "Prepare a repository for visitors: a checker for the README and stray files, a README skill, and a review from a recruiter's point of view",
+  "author": {
+    "name": "Rizeq Abu Madeghem",
+    "url": "https://github.com/Rezeq-Mdeagm"
+  },
+  "homepage": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace/tree/main/plugins/repo-showcase",
+  "repository": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "readme",
+    "portfolio",
+    "github",
+    "documentation"
+  ]
+}

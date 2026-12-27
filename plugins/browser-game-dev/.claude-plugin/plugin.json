@@ -1,0 +1,20 @@
+{
+  "name": "browser-game-dev",
+  "displayName": "Browser game dev",
+  "version": "1.0.0",
+  "description": "Structure, measure and playtest browser games, with a probe that reports real frame times",
+  "author": {
+    "name": "Rizeq Abu Madeghem",
+    "url": "https://github.com/Rezeq-Mdeagm"
+  },
+  "homepage": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace/tree/main/plugins/browser-game-dev",
+  "repository": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "games",
+    "threejs",
+    "webgl",
+    "performance",
+    "playtesting"
+  ]
+}

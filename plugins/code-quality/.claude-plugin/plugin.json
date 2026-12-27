@@ -1,0 +1,21 @@
+{
+  "name": "code-quality",
+  "displayName": "Code quality",
+  "version": "1.0.0",
+  "description": "Review changes, hunt bugs in the running app, write Playwright tests, explain failed pipelines, and stop commits that contain secrets",
+  "author": {
+    "name": "Rizeq Abu Madeghem",
+    "url": "https://github.com/Rezeq-Mdeagm"
+  },
+  "homepage": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace/tree/main/plugins/code-quality",
+  "repository": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "playwright",
+    "ci",
+    "jenkins",
+    "testing",
+    "git-hooks"
+  ]
+}

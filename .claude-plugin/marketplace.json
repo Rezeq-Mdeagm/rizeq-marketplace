@@ -1,0 +1,68 @@
+{
+  "name": "rizeq-marketplace",
+  "description": "Skills, agents and a commit guard for Claude Code, by Rizeq Abu Madeghem",
+  "owner": {
+    "name": "Rizeq Abu Madeghem",
+    "url": "https://github.com/Rezeq-Mdeagm"
+  },
+  "plugins": [
+    {
+      "name": "web-app-builder",
+      "displayName": "Web app builder",
+      "source": "./plugins/web-app-builder",
+      "description": "Build web apps and bots that survive real use: Hebrew and Arabic input, bookings that can't clash, WhatsApp limits, and Supabase rules that hold without the app",
+      "category": "development",
+      "tags": [
+        "supabase",
+        "whatsapp",
+        "rtl",
+        "i18n",
+        "booking",
+        "vercel",
+        "security"
+      ]
+    },
+    {
+      "name": "code-quality",
+      "displayName": "Code quality",
+      "source": "./plugins/code-quality",
+      "description": "Review changes, hunt bugs in the running app, write Playwright tests, explain failed pipelines, and stop commits that contain secrets",
+      "category": "quality",
+      "tags": [
+        "code-review",
+        "playwright",
+        "ci",
+        "jenkins",
+        "testing",
+        "git-hooks"
+      ]
+    },
+    {
+      "name": "browser-game-dev",
+      "displayName": "Browser game dev",
+      "source": "./plugins/browser-game-dev",
+      "description": "Structure, measure and playtest browser games, with a probe that reports real frame times",
+      "category": "development",
+      "tags": [
+        "games",
+        "threejs",
+        "webgl",
+        "performance",
+        "playtesting"
+      ]
+    },
+    {
+      "name": "repo-showcase",
+      "displayName": "Repo showcase",
+      "source": "./plugins/repo-showcase",
+      "description": "Prepare a repository for visitors: a checker for the README and stray files, a README skill, and a review from a recruiter's point of view",
+      "category": "productivity",
+      "tags": [
+        "readme",
+        "portfolio",
+        "github",
+        "documentation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "web-app-builder",
+  "displayName": "Web app builder",
+  "version": "1.0.0",
+  "description": "Build web apps and bots that survive real use: Hebrew and Arabic input, bookings that can't clash, WhatsApp limits, and Supabase rules that hold without the app",
+  "author": {
+    "name": "Rizeq Abu Madeghem",
+    "url": "https://github.com/Rezeq-Mdeagm"
+  },
+  "homepage": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace/tree/main/plugins/web-app-builder",
+  "repository": "https://github.com/Rezeq-Mdeagm/rizeq-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "supabase",
+    "whatsapp",
+    "rtl",
+    "i18n",
+    "booking",
+    "vercel",
+    "security"
+  ]
+}
